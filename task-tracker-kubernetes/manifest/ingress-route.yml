@@ -1,0 +1,27 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: task-tracker
+  namespace: task-tracker
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+    - kind: Rule
+      match: PathPrefix(`/auth`) || PathPrefix(`/task`)
+      services:
+        - kind: Service
+          name: task-tracker-backend
+          namespace: task-tracker
+          port: 3000
+          scheme: http
+    - kind: Rule
+      match: PathPrefix(`/`)
+      services:
+        - kind: Service
+          name: task-tracker-frontend
+          namespace: task-tracker
+          port: 80
+          scheme: http
+    

@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: task-tracker-frontend
+  namespace: task-tracker
+  labels:
+    app: task-tracker-frontend
+spec:
+  selector:
+    app: task-tracker-frontend
+  ports:
+    - port: 80
+      targetPort: 5173
+      protocol: TCP
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task-tracker-frontend
+  namespace: task-tracker
+  labels:
+    app: task-tracker-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: task-tracker-frontend
+  template:
+    metadata:
+      name: task-tracker-frontend
+      labels:
+        app: task-tracker-frontend
+    spec:
+      containers:
+        - name: task-tracker-frontend
+          image: ghcr.io/vinaykumar1ath/task-tracker-frontend:local-attached
+          ports:
+            - containerPort: 5173
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "10Mi"
+            limits:
+              cpu: "10m"
+              memory: "10Mi"
+          readinessProbe:
+            httpGet:
+              port: 5173
+              path: "/"
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false

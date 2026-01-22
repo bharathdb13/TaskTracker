@@ -1,0 +1,17 @@
+persistence:
+  enabled: true
+  existingClaim: task-tracker-mongodb-pvc
+securityContext:
+  enabled: true
+  runAsUser: 1001
+  fsGroup: 1001
+volumePermissions:
+  enabled: true
+architecture: standalone
+auth:
+  enabled: true
+  rootUser: mongo
+  rootPassword: mongo
+image:
+  repository: bitnami/mongodb
+  tag: latest
